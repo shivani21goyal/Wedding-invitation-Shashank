@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shivani &amp; Shashank — Wedding Invitation</title>
+
+  <!-- WhatsApp / Social Preview Meta Tags -->
+  <meta property="og:title" content="Shivani &amp; Shashank — Wedding Invitation" />
+  <meta property="og:description" content="Join us on 16 February 2027 as we begin our forever." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --lilac-bg: #d9c8f2;
+      --lavender-soft: #efe7fb;
+      --plum-deep: #4e2b63;
+      --plum-accent: #7a428d;
+      --rose-blush: #f3d6e4;
+      --gold: #c9a66b;
+      --gold-light: #ebd8b2;
+      --paper: #fbf7fd;
+      --text-dark: #33233d;
+      --text-muted: #6c5778;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #e8dcf9 0%, #f7effc 50%, #e6d6f7 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.locked { overflow: hidden; height: 100vh; }
+
+    /* Floating petals */
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      width: 12px;
+      height: 16px;
+      border-radius: 70% 10% 70% 25%;
+      background: radial-gradient(circle at 30% 30%, #fff4f9, #e5b7d1 70%, #c896be);
+      opacity: 0.72;
+      animation: fallPetal linear infinite;
+    }
+
+    @keyframes fallPetal {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.75; }
+      100% { transform: translate3d(60px, 110vh, 0) rotate(360deg); opacity: 0; }
+    }
+
+    /* ==================== OPENING STAGE ==================== */
+    #intro-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1600px;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #intro-stage.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .door-panel {
+      position: fixed;
+      top: 0;
+      width: 50vw;
+      height: 100vh;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255,255,255,0.35), transparent 60%),
+        linear-gradient(165deg, #cbb5ec 0%, #b599df 55%, #9d7ec9 100%);
+      border: 1px solid rgba(235, 216, 178, 0.7);
+      box-shadow: inset 0 0 60px rgba(78, 43, 99, 0.25);
+      transform-style: preserve-3d;
+      transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 102;
+    }
+
+    .door-left { left: 0; transform-origin: left center; }
+    .door-right { right: 0; transform-origin: right center; }
+
+    .door-frame {
+      position: absolute;
+      inset: 22px;
+      border: 1.5px solid rgba(201, 166, 107, 0.65);
+      border-radius: 140px 140px 12px 12px;
+      pointer-events: none;
+    }
+
+    .curtain {
+      position: fixed;
+      top: 0;
+      width: 52vw;
+      height: 100vh;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(243, 229, 255, 0.88) 0px,
+        rgba(214, 189, 240, 0.72) 22px,
+        rgba(248, 238, 255, 0.92) 44px
+      );
+      backdrop-filter: blur(2px);
+      transition: transform 1.35s cubic-bezier(0.25, 1, 0.5, 1);
+      z-index: 101;
+    }
+
+    .curtain-left { left: 0; }
+    .curtain-right { right: 0; }
+
+    #intro-stage.doors-open .door-left { transform: rotateY(-108deg); }
+    #intro-stage.doors-open .door-right { transform: rotateY(108deg); }
+    #intro-stage.curtains-open .curtain-left { transform: translateX(-105%); }
+    #intro-stage.curtains-open .curtain-right { transform: translateX(105%); }
+
+    /* Bow overlay */
+    .bow-overlay {
+      position: relative;
+      z-index: 105;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.6s ease, transform 0.8s ease;
+    }
+
+    #intro-stage.bow-untied .bow-overlay {
+      opacity: 0;
+      transform: scale(1.12);
+      pointer-events: none;
+    }
+
+    .ribbon-band {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 36px;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, #b88fd4 0%, #8f5eb0 50%, #6d418c 100%);
+      box-shadow: 0 8px 24px rgba(78, 43, 99, 0.3);
+      transition: transform 0.7s ease, opacity 0.6s ease;
+    }
+
+    #intro-stage.bow-untied .ribbon-band.left-band { transform: translate(-100%, -50%); opacity: 0; }
+    #intro-stage.bow-untied .ribbon-band.right-band { transform: translate(100%, -50%); opacity: 0; }
+
+    .bow-knot {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .bow-svg {
+      width: 170px;
+      height: auto;
+      filter: drop-shadow(0 12px 24px rgba(78, 43, 99, 0.35));
+      animation: pulseBow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseBow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .tap-pill {
+      background: rgba(251, 247, 253, 0.92);
+      color: var(--plum-deep);
+      border: 1px solid rgba(201, 166, 107, 0.75);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 24px rgba(78, 43, 99, 0.18);
+    }
+
+    .skip-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 110;
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--plum-deep);
+      border: 1px solid rgba(78, 43, 99, 0.25);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    /* ==================== MAIN WEBSITE ==================== */
+    .page-section {
+      min-height: 100vh;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 48px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .ganesha {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: var(--plum-deep);
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .couple-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 11vw, 4.4rem);
+      color: var(--plum-deep);
+      line-height: 1.05;
+    }
+
+    .amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 2rem;
+      color: var(--gold);
+      margin: 0 6px;
+    }
+
+    .hero-meta {
+      margin-top: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-arch {
+      margin-top: 26px;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 240px 240px 24px 24px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(78,43,99,0.45) 100%),
+        radial-gradient(circle at 50% 30%, #f5e9ff, #c9b0e8 65%, #9c7ac6);
+      border: 2px solid rgba(201, 166, 107, 0.7);
+      box-shadow: 0 24px 50px rgba(78, 43, 99, 0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      color: #fff;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .scroll-hint {
+      margin-top: 22px;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Invitation Card */
+    .invite-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      color: var(--plum-deep);
+      margin-bottom: 18px;
+    }
+
+    .invite-heading em { color: var(--plum-accent); }
+
+    .invite-card {
+      width: 100%;
+      background: var(--paper);
+      border: 1.5px solid rgba(201, 166, 107, 0.65);
+      border-radius: 22px;
+      padding: 34px 24px;
+      box-shadow: 0 20px 45px rgba(78, 43, 99, 0.12);
+    }
+
+    .invite-msg {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      line-height: 1.65;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+
+    .parents-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      border-top: 1px solid rgba(201, 166, 107, 0.35);
+      border-bottom: 1px solid rgba(201, 166, 107, 0.35);
+      padding: 22px 8px;
+      margin-bottom: 22px;
+    }
+
+    .person-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--plum-deep);
+    }
+
+    .surname {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .relation {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--plum-accent);
+      font-size: 1rem;
+    }
+
+    .parents-names {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text-dark);
+      margin-top: 4px;
+    }
+
+    /* Countdown */
+    .countdown-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    .count-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(201, 166, 107, 0.65);
+      border-radius: 16px;
+      padding: 16px 6px;
+    }
+
+    .count-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--plum-deep);
+    }
+
+    .count-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Floating Music Button */
+    .music-btn {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 90;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 166, 107, 0.8);
+      background: rgba(251, 247, 253, 0.92);
+      color: var(--plum-deep);
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(78, 43, 99, 0.2);
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <div class="petals-layer" id="petalsLayer"></div>
+
+  <!-- Opening Sequence -->
+  <div id="intro-stage">
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+    <div class="door-panel door-left"><div class="door-frame"></div></div>
+    <div class="door-panel door-right"><div class="door-frame"></div></div>
+
+    <div class="bow-overlay" id="bowTrigger" role="button" tabindex="0" aria-label="Touch to open invitation">
+      <div class="ribbon-band left-band"></div>
+      <div class="ribbon-band right-band"></div>
+      <div class="bow-knot">
+        <svg class="bow-svg" viewBox="0 0 220 130" fill="none">
+          <path d="M110 66 C70 18, 15 16, 22 64 C28 102, 78 88, 110 66 Z" fill="#b78ad6" stroke="#ebd8b2" stroke-width="2.5"/>
+          <path d="M110 66 C150 18, 205 16, 198 64 C192 102, 142 88, 110 66 Z" fill="#a271c7" stroke="#ebd8b2" stroke-width="2.5"/>
+          <path d="M102 74 L74 124 L96 116 L112 80 Z" fill="#8b59b3"/>
+          <path d="M118 74 L146 124 L124 116 L108 80 Z" fill="#7847a1"/>
+          <circle cx="110" cy="66" r="16" fill="#68398f" stroke="#ebd8b2" stroke-width="2.5"/>
+          <line x1="110" y1="82" x2="110" y2="104" stroke="#ebd8b2" stroke-width="2"/>
+          <circle cx="110" cy="110" r="7" fill="#fbf7fd" stroke="#c9a66b" stroke-width="2"/>
+        </svg>
+        <div class="tap-pill" id="tapText">Touch to Open</div>
+      </div>
+    </div>
+
+    <button class="skip-btn" id="skipBtn" type="button">Skip opening</button>
+  </div>
+
+  <!-- Scrollable Wedding Invitation -->
+  <main>
+    <section class="page-section" id="hero">
+      <div class="ganesha" id="invocationText"></div>
+      <h1 class="couple-names">
+        <span id="brideFirst"></span><span class="amp">&amp;</span><span id="groomFirst"></span>
+      </h1>
+      <div class="hero-meta" id="heroMeta"></div>
+
+      <div class="hero-arch" id="heroArch">
+        <p id="heroCaption" style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-style:italic;"></p>
+      </div>
+      <div class="scroll-hint">Scroll down for invitation ↓</div>
+    </section>
+
+    <section class="page-section" id="invitation">
+      <h2 class="invite-heading">Our <em>invitation</em></h2>
+      <div class="invite-card">
+        <p class="invite-msg" id="inviteMessage"></p>
+
+        <div class="parents-grid">
+          <div>
+            <div class="person-name" id="brideCardName"></div>
+            <div class="surname" id="brideSurname"></div>
+            <div class="relation">Daughter of</div>
+            <div class="parents-names" id="brideParents"></div>
+          </div>
+          <div>
+            <div class="person-name" id="groomCardName"></div>
+            <div class="surname" id="groomSurname"></div>
+            <div class="relation">Son of</div>
+            <div class="parents-names" id="groomParents"></div>
+          </div>
+        </div>
+
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--text-muted);">With love,</p>
+        <p style="font-family:'Great Vibes',cursive;font-size:2rem;color:var(--plum-deep);" id="familySignoff"></p>
+      </div>
+      <div class="scroll-hint">Scroll for date &amp; countdown ↓</div>
+    </section>
+
+    <section class="page-section" id="countdown">
+      <h2 class="invite-heading">Save the <em>date</em></h2>
+      <p class="hero-meta" id="weddingDateLabel"></p>
+      <p style="margin-top:8px;color:var(--text-muted);" id="venueLabel"></p>
+
+      <div class="countdown-grid">
+        <div class="count-box"><div class="count-num" id="cdDays">00</div><div class="count-label">Days</div></div>
+        <div class="count-box"><div class="count-num" id="cdHours">00</div><div class="count-label">Hours</div></div>
+        <div class="count-box"><div class="count-num" id="cdMins">00</div><div class="count-label">Minutes</div></div>
+        <div class="count-box"><div class="count-num" id="cdSecs">00</div><div class="count-label">Seconds</div></div>
+      </div>
+    </section>
+  </main>
+
+  <button class="music-btn" id="musicBtn" type="button" aria-label="Toggle music">♪</button>
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <script>
+    // =========================================================================
+    // CUSTOMIZE EVERYTHING HERE (Text, Parents, Date, Photo & Music)
+    // =========================================================================
+    const CONFIG = {
+      invocation: "॥ श्री गणेशाय नमः ॥",
+      tapPrompt: "Touch to Open",
+
+      bride: {
+        firstName: "Shivani",
+        surname: "Sharma", // Edit as needed
+        parents: "Smt. & Shri [Bride's Mother] & [Bride's Father]"
+      },
+      groom: {
+        firstName: "Shashank",
+        surname: "Verma", // Edit as needed
+        parents: "Smt. & Shri [Groom's Mother] & [Groom's Father]"
+      },
+
+      weddingDateISO: "2027-02-16T18:00:00+05:30",
+      weddingDateDisplay: "16 February 2027",
+      cityDisplay: "India",
+      venueDisplay: "Venue details coming soon",
+
+      inviteMessage:
+        "Dear family and friends, we would love your blessings and presence as we take our seven steps together.",
+      heroCaption: "Two hearts, one journey — under the lilac sky.",
+      familySignoff: "Both our families",
+
+      // Optional: upload a photo to your GitHub repo (e.g. "images/couple.jpg")
+      heroImageUrl: "",
+
+      // Optional: upload an MP3 to your GitHub repo (e.g. "audio/wedding-song.mp3")
+      // Leave empty to use a gentle built-in chime fallback until you add your MP3.
+      musicUrl: "audio/wedding-song.mp3"
+    };
+    // =========================================================================
+
+    // Hydrate text
+    document.title = `${CONFIG.bride.firstName} & ${CONFIG.groom.firstName} — Wedding Invitation`;
+    document.getElementById("tapText").textContent = CONFIG.tapPrompt;
+    document.getElementById("invocationText").textContent = CONFIG.invocation;
+    document.getElementById("brideFirst").textContent = CONFIG.bride.firstName;
+    document.getElementById("groomFirst").textContent = CONFIG.groom.firstName;
+    document.getElementById("heroMeta").textContent = `${CONFIG.weddingDateDisplay} • ${CONFIG.cityDisplay}`;
+    document.getElementById("heroCaption").textContent = CONFIG.heroCaption;
+
+    document.getElementById("inviteMessage").textContent = CONFIG.inviteMessage;
+    document.getElementById("brideCardName").textContent = CONFIG.bride.firstName;
+    document.getElementById("brideSurname").textContent = CONFIG.bride.surname;
+    document.getElementById("brideParents").textContent = CONFIG.bride.parents;
+
+    document.getElementById("groomCardName").textContent = CONFIG.groom.firstName;
+    document.getElementById("groomSurname").textContent = CONFIG.groom.surname;
+    document.getElementById("groomParents").textContent = CONFIG.groom.parents;
+    document.getElementById("familySignoff").textContent = CONFIG.familySignoff;
+
+    document.getElementById("weddingDateLabel").textContent = CONFIG.weddingDateDisplay;
+    document.getElementById("venueLabel").textContent = CONFIG.venueDisplay;
+
+    if (CONFIG.heroImageUrl) {
+      const arch = document.getElementById("heroArch");
+      arch.style.backgroundImage = `linear-gradient(180deg, rgba(78,43,99,0.15) 0%, rgba(51,35,61,0.62) 100%), url("${CONFIG.heroImageUrl}")`;
+    }
+
+    // Petals
+    const petalsLayer = document.getElementById("petalsLayer");
+    for (let i = 0; i < 18; i++) {
+      const petal = document.createElement("div");
+      petal.className = "petal";
+      petal.style.left = `${Math.random() * 100}%`;
+      petal.style.animationDuration = `${7 + Math.random() * 7}s`;
+      petal.style.animationDelay = `${Math.random() * 6}s`;
+      petalsLayer.appendChild(petal);
+    }
+
+    // Audio controller (MP3 first, soft WebAudio fallback if missing)
+    const audioEl = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let isPlaying = false;
+    let fallbackTimer = null;
+    let audioCtx = null;
+
+    if (CONFIG.musicUrl) {
+      audioEl.src = CONFIG.musicUrl;
+    }
+
+    function playFallbackChime() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      const notes = [523.25, 659.25, 783.99, 987.77];
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime + idx * 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + idx * 0.25 + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + idx * 0.25 + 1.8);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + idx * 0.25);
+        osc.stop(audioCtx.currentTime + idx * 0.25 + 1.9);
+      });
+    }
+
+    async function startMusic() {
+      if (CONFIG.musicUrl) {
+        try {
+          await audioEl.play();
+          isPlaying = true;
+          musicBtn.textContent = "❚❚";
+          return;
+        } catch (_) {
+          // Fall back if MP3 isn't uploaded yet
+        }
+      }
+      playFallbackChime();
+      clearInterval(fallbackTimer);
+      fallbackTimer = setInterval(playFallbackChime, 4200);
+      isPlaying = true;
+      musicBtn.textContent = "❚❚";
+    }
+
+    function stopMusic() {
+      audioEl.pause();
+      clearInterval(fallbackTimer);
+      isPlaying = false;
+      musicBtn.textContent = "♪";
+    }
+
+    musicBtn.addEventListener("click", () => (isPlaying ? stopMusic() : startMusic()));
+
+    // Opening sequence: Bow -> Doors -> Curtains -> Unlock Scroll
+    const stage = document.getElementById("intro-stage");
+    let opened = false;
+
+    function openInvitation() {
+      if (opened) return;
+      opened = true;
+      startMusic();
+
+      stage.classList.add("bow-untied");
+      setTimeout(() => stage.classList.add("doors-open"), 450);
+      setTimeout(() => stage.classList.add("curtains-open"), 1150);
+      setTimeout(() => {
+        stage.classList.add("done");
+        document.body.classList.remove("locked");
+      }, 2200);
+    }
+
+    document.getElementById("bowTrigger").addEventListener("click", openInvitation);
+    document.getElementById("skipBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      startMusic();
+      stage.classList.add("done");
+      document.body.classList.remove("locked");
+    });
+
+    // Countdown to 16 Feb 2027
+    const targetTime = new Date(CONFIG.weddingDateISO).getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetTime - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
