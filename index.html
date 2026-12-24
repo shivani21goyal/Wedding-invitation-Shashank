@@ -77,14 +77,13 @@
       justify-content: center;
       perspective: 1600px;
       background: transparent;
-      transition: opacity 0.75s ease, visibility 0.75s ease;
+      transition: opacity 0.55s ease;
     }
 
     #intro-stage.done {
       opacity: 0;
-      visibility: hidden;
       pointer-events: none;
-      display: none;
+      visibility: hidden;
     }
 
     /* Optional reception backdrop behind doors */
@@ -97,7 +96,7 @@
       background-repeat: no-repeat;
       opacity: 0;
       transform: scale(1);
-      transition: opacity 0.7s ease, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.6s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
 
@@ -121,13 +120,34 @@
       inset: 0;
       z-index: 101;
       pointer-events: none;
-      transition: opacity 0.7s ease;
+      transition: opacity 0.65s ease;
     }
 
     #intro-stage.doors-open .door-arch-surround { opacity: 0; }
 
-    /* Striped curtains disabled so no blue screen appears after doors swing open */
-    .curtain { display: none; }
+    /* Curtain opening step restored (sheer/no blue wall blocking reveal) */
+    .curtain {
+      position: fixed;
+      top: 0;
+      width: 51vw;
+      height: 100vh;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.14) 0px,
+        rgba(235, 216, 178, 0.08) 24px,
+        rgba(255, 255, 255, 0.14) 48px
+      );
+      pointer-events: none;
+      z-index: 104;
+      will-change: transform, opacity;
+      transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+    }
+
+    .curtain-left { left: 0; transform-origin: left center; }
+    .curtain-right { right: 0; transform-origin: right center; }
+
+    #intro-stage.curtains-open .curtain-left { transform: translateX(-105%); opacity: 0; }
+    #intro-stage.curtains-open .curtain-right { transform: translateX(105%); opacity: 0; }
 
     .door-panel {
       position: fixed;
@@ -141,7 +161,7 @@
       box-shadow: inset 0 0 50px rgba(7, 18, 46, 0.5);
       transform-style: preserve-3d;
       will-change: transform;
-      transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 1.85s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 102;
       overflow: hidden;
     }
@@ -162,7 +182,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(7, 18, 46, 0.45) 0%, rgba(7, 18, 46, 0.12) 45%, rgba(7, 18, 46, 0.35) 100%);
+      background: linear-gradient(180deg, rgba(7, 18, 46, 0.42) 0%, rgba(7, 18, 46, 0.08) 50%, rgba(7, 18, 46, 0.32) 100%);
       pointer-events: none;
     }
 
@@ -175,47 +195,57 @@
       z-index: 1;
     }
 
-    /* Name & Date on Door */
-    .door-text {
-      position: absolute;
-      top: 15%;
-      width: 100%;
-      z-index: 5;
+    /* Unified centered header (like reference screenshot) */
+    .door-hero-header {
+      position: fixed;
+      top: 13%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 106;
       pointer-events: none;
-      color: var(--gold-light);
-      text-shadow: 0 3px 14px rgba(4, 15, 38, 0.9);
+      text-align: center;
+      padding: 12px 26px;
+      border-radius: 18px;
+      background: rgba(8, 21, 43, 0.42);
+      border: 1px solid rgba(235, 216, 178, 0.35);
+      color: #f6e4b8;
+      text-shadow: 0 3px 16px rgba(4, 15, 38, 0.92);
+      white-space: nowrap;
+      transition: opacity 0.55s ease, transform 0.7s ease;
     }
 
-    .door-left .door-text { text-align: right; padding-right: 22px; }
-    .door-right .door-text { text-align: left; padding-left: 22px; }
-
-    .door-text-inner {
-      display: inline-block;
-      background: rgba(8, 21, 43, 0.48);
-      border: 1px solid rgba(235, 216, 178, 0.35);
-      border-radius: 14px;
-      padding: 10px 18px;
+    #intro-stage.doors-open .door-hero-header {
+      opacity: 0;
+      transform: translate(-50%, -14px);
     }
 
     .door-shubh {
       font-family: 'Noto Sans Devanagari', sans-serif;
-      font-size: clamp(0.95rem, 2.8vw, 1.35rem);
+      font-size: clamp(1rem, 3vw, 1.4rem);
       color: #f6e4b8;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
       margin-bottom: 4px;
     }
 
     .door-couple-name {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.1rem, 6.2vw, 3.3rem);
+      font-size: clamp(2.4rem, 7.5vw, 3.8rem);
       line-height: 1.05;
-      color: #f6e4b8;
+      color: #fff3d1;
+    }
+
+    .door-amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.3rem, 3.6vw, 1.9rem);
+      color: var(--gold-light);
+      margin: 0 8px;
     }
 
     .door-date {
       margin-top: 6px;
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(0.8rem, 2.3vw, 1.05rem);
+      font-size: clamp(0.85rem, 2.5vw, 1.12rem);
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: #ebd8b2;
@@ -236,7 +266,7 @@
       justify-content: center;
       cursor: pointer;
       user-select: none;
-      transition: opacity 0.55s ease 0.75s, visibility 0.55s ease 0.75s;
+      transition: opacity 0.5s ease 0.65s, visibility 0.5s ease 0.65s;
     }
 
     #intro-stage.bow-untied .bow-overlay {
@@ -256,7 +286,7 @@
       border-top: 1px solid rgba(235, 216, 178, 0.65);
       border-bottom: 1px solid rgba(235, 216, 178, 0.65);
       box-shadow: 0 8px 24px rgba(18, 50, 107, 0.35);
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease 0.1s;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease 0.1s;
     }
 
     #intro-stage.bow-untied .ribbon-band.left-band { transform: translate(-105%, -50%); opacity: 0; }
@@ -289,7 +319,7 @@
     .bow-center-knot {
       transform-box: fill-box;
       transform-origin: center;
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease 0.2s;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease 0.2s;
     }
 
     #intro-stage.bow-untied .bow-center-knot { transform: scale(0.72) rotate(-10deg); opacity: 0; }
@@ -564,25 +594,20 @@
     <!-- Left Door -->
     <div class="door-panel door-left" id="doorLeft">
       <div class="door-frame"></div>
-      <div class="door-text">
-        <div class="door-text-inner">
-          <div class="door-shubh" id="doorShubhLeft">शुभ विवाह</div>
-          <div class="door-couple-name" id="doorGroomName">Shashank</div>
-          <div class="door-date" id="doorDateLeft">16 Feb</div>
-        </div>
-      </div>
     </div>
 
     <!-- Right Door -->
     <div class="door-panel door-right" id="doorRight">
       <div class="door-frame"></div>
-      <div class="door-text">
-        <div class="door-text-inner">
-          <div class="door-shubh" id="doorShubhRight">शुभ विवाह</div>
-          <div class="door-couple-name" id="doorBrideName">Shivani</div>
-          <div class="door-date" id="doorDateRight">2027</div>
-        </div>
+    </div>
+
+    <!-- Unified Shubh Vivah + Couple Names + Date Header -->
+    <div class="door-hero-header" id="doorHeroHeader">
+      <div class="door-shubh" id="doorShubh">शुभ विवाह</div>
+      <div class="door-couple-name">
+        <span id="doorGroomName">Shashank</span><span class="door-amp">&amp;</span><span id="doorBrideName">Shivani</span>
       </div>
+      <div class="door-date" id="doorDateMeta">16 February 2027 • India</div>
     </div>
 
     <div class="bow-overlay" id="bowTrigger" role="button" tabindex="0" aria-label="Touch to open invitation">
@@ -723,12 +748,11 @@
 
     // Hydrate text & door/reception images
     document.title = `${groom.firstName || ""} & ${bride.firstName || ""} — Wedding Invitation`;
-    document.getElementById("doorShubhLeft").textContent = CONFIG.shubhVivah || "शुभ विवाह";
-    document.getElementById("doorShubhRight").textContent = CONFIG.shubhVivah || "शुभ विवाह";
+    document.getElementById("doorShubh").textContent = CONFIG.shubhVivah || "शुभ विवाह";
     document.getElementById("doorGroomName").textContent = groom.firstName || "";
     document.getElementById("doorBrideName").textContent = bride.firstName || "";
-    document.getElementById("doorDateLeft").textContent = doorConfig.leftDate || "";
-    document.getElementById("doorDateRight").textContent = doorConfig.rightDate || "";
+    document.getElementById("doorDateMeta").textContent =
+      `${CONFIG.weddingDateDisplay || doorConfig.leftDate || ""} • ${CONFIG.cityDisplay || doorConfig.rightDate || ""}`.trim();
     document.getElementById("tapText").textContent = CONFIG.tapPrompt || "Touch to Open";
     document.getElementById("invocationText").textContent = CONFIG.invocation || "";
     document.getElementById("shubhVivahText").textContent = CONFIG.shubhVivah || "शुभ विवाह";
@@ -755,7 +779,7 @@
     const doorRight = document.getElementById("doorRight");
     const receptionBackdrop = document.getElementById("receptionBackdrop");
 
-    const doorImageUrl = doorConfig.imageUrl || "";
+    const doorImageUrl = doorConfig.imageUrl || receptionConfig.baseImageUrl || "";
     if (doorImageUrl) {
       doorLeft.style.backgroundImage = `url("${doorImageUrl}")`;
       doorRight.style.backgroundImage = `url("${doorImageUrl}")`;
@@ -838,12 +862,17 @@
 
     musicBtn.addEventListener("click", () => (isPlaying ? stopMusic() : startMusic()));
 
-    // Opening sequence: Bow Unties -> Doors Swing Open -> Unlock Scroll
+    // Opening sequence: Bow Unties -> Doors Swing Open -> Curtains Open -> Unlock Scroll
     let opened = false;
+    let finished = false;
 
     function finishIntro() {
-      stage.classList.add("done");
+      if (finished) return;
+      finished = true;
       document.body.classList.remove("locked");
+      document.body.style.overflow = "auto";
+      document.body.style.height = "auto";
+      stage.classList.add("done");
     }
 
     function openInvitation() {
@@ -852,9 +881,15 @@
       startMusic();
 
       stage.classList.add("bow-untied");
-      setTimeout(() => stage.classList.add("doors-open"), 900);
-      setTimeout(finishIntro, 3250);
+      setTimeout(() => stage.classList.add("doors-open"), 750);
+      setTimeout(() => stage.classList.add("curtains-open"), 1550);
+      // Unlock scroll as soon as doors/curtains clear so there's no freeze
+      setTimeout(finishIntro, 2400);
     }
+
+    doorLeft.addEventListener("transitionend", (e) => {
+      if (opened && e.propertyName === "transform") finishIntro();
+    });
 
     document.getElementById("bowTrigger").addEventListener("click", openInvitation);
     document.getElementById("skipBtn").addEventListener("click", (e) => {
