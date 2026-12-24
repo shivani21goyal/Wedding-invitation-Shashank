@@ -30,7 +30,7 @@ window.WEDDING_CONFIG = {
   familySignoff: "Both our families",
 
   reception: {
-    baseImageUrl: "images/reception-invitation-video.jpg",
+    baseImageUrl: "images/reception-door.jpg",
     bowImageUrl: "",
     ribbonLeftUrl: "",
     ribbonRightUrl: "",
