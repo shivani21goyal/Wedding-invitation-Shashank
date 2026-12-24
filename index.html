@@ -76,17 +76,18 @@
       align-items: center;
       justify-content: center;
       perspective: 1600px;
-      background: #08152b;
-      transition: opacity 1.4s ease, visibility 1.4s ease;
+      background: transparent;
+      transition: opacity 0.75s ease, visibility 0.75s ease;
     }
 
     #intro-stage.done {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+      display: none;
     }
 
-    /* Single-image reception backdrop */
+    /* Optional reception backdrop behind doors */
     .reception-backdrop {
       position: fixed;
       inset: 0;
@@ -96,25 +97,22 @@
       background-repeat: no-repeat;
       opacity: 0;
       transform: scale(1);
-      transition: opacity 0.9s ease, transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.7s ease, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
 
-    .reception-backdrop.has-image {
-      opacity: 1;
-    }
+    .reception-backdrop.has-image { opacity: 1; }
 
     .reception-backdrop::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(8, 21, 43, 0.12) 0%, rgba(8, 21, 43, 0.52) 100%);
+      background: radial-gradient(circle at center, rgba(8, 21, 43, 0.12) 0%, rgba(8, 21, 43, 0.45) 100%);
     }
 
-    #intro-stage.bow-untied .reception-backdrop.has-image {
-      transform: scale(1.14);
+    #intro-stage.doors-open .reception-backdrop.has-image {
+      transform: scale(1.08);
       opacity: 0;
-      transition: opacity 1.6s ease 0.45s, transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Carved Stone Arch & Hanging Lantern Surround */
@@ -123,67 +121,81 @@
       inset: 0;
       z-index: 101;
       pointer-events: none;
-      transition: opacity 1.1s ease 0.9s;
+      transition: opacity 0.7s ease;
     }
 
-    #intro-stage.doors-open .door-arch-surround {
-      opacity: 0;
-    }
+    #intro-stage.doors-open .door-arch-surround { opacity: 0; }
+
+    /* Striped curtains disabled so no blue screen appears after doors swing open */
+    .curtain { display: none; }
 
     .door-panel {
       position: fixed;
       top: 0;
       width: 50vw;
       height: 100vh;
-      background:
-        radial-gradient(circle at 50% 25%, rgba(191, 222, 255, 0.18), transparent 60%),
-        linear-gradient(165deg, #274c78 0%, #1b385c 55%, #112540 100%);
-      border: 1px solid rgba(235, 216, 178, 0.78);
-      box-shadow: inset 0 0 60px rgba(7, 18, 46, 0.55);
+      background-color: #173866;
+      background-size: 200% 100%;
+      background-repeat: no-repeat;
+      border: 1px solid rgba(235, 216, 178, 0.75);
+      box-shadow: inset 0 0 50px rgba(7, 18, 46, 0.5);
       transform-style: preserve-3d;
-      transition: transform 4.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 102;
       overflow: hidden;
     }
 
-    #intro-stage.has-reception-image .door-panel {
-      background: rgba(17, 37, 64, 0.22);
-      box-shadow: inset 0 0 60px rgba(7, 18, 46, 0.35);
+    .door-left {
+      left: 0;
+      transform-origin: left center;
+      background-position: left center;
     }
 
-    .door-left { left: 0; transform-origin: left center; }
-    .door-right { right: 0; transform-origin: right center; }
+    .door-right {
+      right: 0;
+      transform-origin: right center;
+      background-position: right center;
+    }
+
+    .door-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 18, 46, 0.45) 0%, rgba(7, 18, 46, 0.12) 45%, rgba(7, 18, 46, 0.35) 100%);
+      pointer-events: none;
+    }
 
     .door-frame {
       position: absolute;
-      inset: 22px;
-      border: 1.5px solid rgba(235, 216, 178, 0.72);
+      inset: 18px;
+      border: 1.5px solid rgba(235, 216, 178, 0.65);
       border-radius: 6px;
-      box-shadow: inset 0 0 0 5px rgba(14, 39, 88, 0.45), inset 0 0 0 6.5px rgba(201, 166, 107, 0.45);
       pointer-events: none;
-    }
-
-    .door-decor-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
+      z-index: 1;
     }
 
     /* Name & Date on Door */
     .door-text {
       position: absolute;
-      top: 14%;
+      top: 15%;
       width: 100%;
-      z-index: 2;
+      z-index: 5;
       pointer-events: none;
       color: var(--gold-light);
-      text-shadow: 0 4px 16px rgba(4, 15, 38, 0.85);
+      text-shadow: 0 3px 14px rgba(4, 15, 38, 0.9);
     }
 
     .door-left .door-text { text-align: right; padding-right: 22px; }
     .door-right .door-text { text-align: left; padding-left: 22px; }
+
+    .door-text-inner {
+      display: inline-block;
+      background: rgba(8, 21, 43, 0.48);
+      border: 1px solid rgba(235, 216, 178, 0.35);
+      border-radius: 14px;
+      padding: 10px 18px;
+    }
 
     .door-shubh {
       font-family: 'Noto Sans Devanagari', sans-serif;
@@ -201,7 +213,7 @@
     }
 
     .door-date {
-      margin-top: 8px;
+      margin-top: 6px;
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(0.8rem, 2.3vw, 1.05rem);
       letter-spacing: 0.16em;
@@ -209,29 +221,8 @@
       color: #ebd8b2;
     }
 
-    .curtain {
-      position: fixed;
-      top: 0;
-      width: 52vw;
-      height: 100vh;
-      background: repeating-linear-gradient(
-        90deg,
-        rgba(227, 240, 255, 0.88) 0px,
-        rgba(154, 194, 242, 0.72) 22px,
-        rgba(238, 246, 255, 0.92) 44px
-      );
-      backdrop-filter: blur(2px);
-      transition: transform 4.8s cubic-bezier(0.25, 1, 0.5, 1);
-      z-index: 101;
-    }
-
-    .curtain-left { left: 0; }
-    .curtain-right { right: 0; }
-
     #intro-stage.doors-open .door-left { transform: rotateY(-108deg); }
     #intro-stage.doors-open .door-right { transform: rotateY(108deg); }
-    #intro-stage.curtains-open .curtain-left { transform: translateX(-105%); }
-    #intro-stage.curtains-open .curtain-right { transform: translateX(105%); }
 
     /* Bow overlay */
     .bow-overlay {
@@ -245,7 +236,7 @@
       justify-content: center;
       cursor: pointer;
       user-select: none;
-      transition: opacity 0.6s ease 0.85s, visibility 0.6s ease 0.85s;
+      transition: opacity 0.55s ease 0.75s, visibility 0.55s ease 0.75s;
     }
 
     #intro-stage.bow-untied .bow-overlay {
@@ -265,7 +256,7 @@
       border-top: 1px solid rgba(235, 216, 178, 0.65);
       border-bottom: 1px solid rgba(235, 216, 178, 0.65);
       box-shadow: 0 8px 24px rgba(18, 50, 107, 0.35);
-      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease 0.15s;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease 0.1s;
     }
 
     #intro-stage.bow-untied .ribbon-band.left-band { transform: translate(-105%, -50%); opacity: 0; }
@@ -298,7 +289,7 @@
     .bow-center-knot {
       transform-box: fill-box;
       transform-origin: center;
-      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease 0.25s;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease 0.2s;
     }
 
     #intro-stage.bow-untied .bow-center-knot { transform: scale(0.72) rotate(-10deg); opacity: 0; }
@@ -322,7 +313,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       box-shadow: 0 8px 24px rgba(18, 50, 107, 0.22);
-      transition: opacity 0.4s ease;
+      transition: opacity 0.35s ease;
     }
 
     #intro-stage.bow-untied .tap-pill { opacity: 0; }
@@ -571,74 +562,27 @@
     </svg>
 
     <!-- Left Door -->
-    <div class="door-panel door-left">
+    <div class="door-panel door-left" id="doorLeft">
       <div class="door-frame"></div>
       <div class="door-text">
-        <div class="door-shubh" id="doorShubhLeft">शुभ विवाह</div>
-        <div class="door-couple-name" id="doorGroomName">Shashank</div>
-        <div class="door-date" id="doorDateLeft">16 Feb</div>
+        <div class="door-text-inner">
+          <div class="door-shubh" id="doorShubhLeft">शुभ विवाह</div>
+          <div class="door-couple-name" id="doorGroomName">Shashank</div>
+          <div class="door-date" id="doorDateLeft">16 Feb</div>
+        </div>
       </div>
-      <svg class="door-decor-svg" viewBox="0 0 260 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="archGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fff0c2"/>
-            <stop offset="50%" stop-color="#d4af5a"/>
-            <stop offset="100%" stop-color="#8b651f"/>
-          </linearGradient>
-          <linearGradient id="glassPane" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#e8f3ff" stop-opacity="0.34"/>
-            <stop offset="50%" stop-color="#89b4db" stop-opacity="0.16"/>
-            <stop offset="100%" stop-color="#f8e6bd" stop-opacity="0.24"/>
-          </linearGradient>
-          <radialGradient id="sapphireGem" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#7cc4ff"/>
-            <stop offset="50%" stop-color="#0d47d9"/>
-            <stop offset="100%" stop-color="#041959"/>
-          </radialGradient>
-        </defs>
-        <path d="M44 415 L44 195 Q44 112 135 102 Q208 96 254 112 L254 415 Z" fill="url(#glassPane)" stroke="url(#archGold)" stroke-width="6"/>
-        <path d="M56 406 L56 202 Q56 126 138 117 L246 124 L246 406 Z" fill="none" stroke="#ebd8b2" stroke-width="1.6" opacity="0.8"/>
-        <path d="M36 118 Q98 42 256 58" stroke="url(#archGold)" stroke-width="6" fill="none"/>
-        <path d="M62 104 C104 68, 168 68, 232 92" stroke="url(#archGold)" stroke-width="3" fill="none"/>
-        <g transform="translate(154 345)">
-          <path d="M-42 26 C-56 -12, -26 -46, 0 -32 C26 -46, 56 -12, 42 26 C26 52, -26 52, -42 26 Z" fill="none" stroke="url(#archGold)" stroke-width="5"/>
-          <ellipse cx="0" cy="-6" rx="18" ry="22" fill="url(#sapphireGem)" stroke="#ebd8b2" stroke-width="2.5"/>
-          <ellipse cx="0" cy="30" rx="14" ry="16" fill="url(#sapphireGem)" stroke="#ebd8b2" stroke-width="2.2"/>
-        </g>
-        <rect x="42" y="446" width="198" height="114" rx="4" fill="#173254" stroke="url(#archGold)" stroke-width="5"/>
-        <rect x="56" y="460" width="170" height="86" rx="2" fill="none" stroke="#ebd8b2" stroke-width="1.5" opacity="0.75"/>
-        <ellipse cx="252" cy="428" rx="11" ry="22" fill="url(#archGold)" stroke="#4d350d" stroke-width="1.5"/>
-        <rect x="247" y="165" width="10" height="24" rx="2" fill="url(#archGold)"/>
-        <rect x="247" y="510" width="10" height="24" rx="2" fill="url(#archGold)"/>
-      </svg>
     </div>
 
     <!-- Right Door -->
-    <div class="door-panel door-right">
+    <div class="door-panel door-right" id="doorRight">
       <div class="door-frame"></div>
       <div class="door-text">
-        <div class="door-shubh" id="doorShubhRight">शुभ विवाह</div>
-        <div class="door-couple-name" id="doorBrideName">Shivani</div>
-        <div class="door-date" id="doorDateRight">2027</div>
+        <div class="door-text-inner">
+          <div class="door-shubh" id="doorShubhRight">शुभ विवाह</div>
+          <div class="door-couple-name" id="doorBrideName">Shivani</div>
+          <div class="door-date" id="doorDateRight">2027</div>
+        </div>
       </div>
-      <svg class="door-decor-svg" viewBox="0 0 260 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <g transform="translate(260 0) scale(-1 1)">
-          <path d="M44 415 L44 195 Q44 112 135 102 Q208 96 254 112 L254 415 Z" fill="url(#glassPane)" stroke="url(#archGold)" stroke-width="6"/>
-          <path d="M56 406 L56 202 Q56 126 138 117 L246 124 L246 406 Z" fill="none" stroke="#ebd8b2" stroke-width="1.6" opacity="0.8"/>
-          <path d="M36 118 Q98 42 256 58" stroke="url(#archGold)" stroke-width="6" fill="none"/>
-          <path d="M62 104 C104 68, 168 68, 232 92" stroke="url(#archGold)" stroke-width="3" fill="none"/>
-          <g transform="translate(154 345)">
-            <path d="M-42 26 C-56 -12, -26 -46, 0 -32 C26 -46, 56 -12, 42 26 C26 52, -26 52, -42 26 Z" fill="none" stroke="url(#archGold)" stroke-width="5"/>
-            <ellipse cx="0" cy="-6" rx="18" ry="22" fill="url(#sapphireGem)" stroke="#ebd8b2" stroke-width="2.5"/>
-            <ellipse cx="0" cy="30" rx="14" ry="16" fill="url(#sapphireGem)" stroke="#ebd8b2" stroke-width="2.2"/>
-          </g>
-          <rect x="42" y="446" width="198" height="114" rx="4" fill="#173254" stroke="url(#archGold)" stroke-width="5"/>
-          <rect x="56" y="460" width="170" height="86" rx="2" fill="none" stroke="#ebd8b2" stroke-width="1.5" opacity="0.75"/>
-          <ellipse cx="252" cy="428" rx="11" ry="22" fill="url(#archGold)" stroke="#4d350d" stroke-width="1.5"/>
-          <rect x="247" y="165" width="10" height="24" rx="2" fill="url(#archGold)"/>
-          <rect x="247" y="510" width="10" height="24" rx="2" fill="url(#archGold)"/>
-        </g>
-      </svg>
     </div>
 
     <div class="bow-overlay" id="bowTrigger" role="button" tabindex="0" aria-label="Touch to open invitation">
@@ -777,7 +721,7 @@
     const doorConfig = CONFIG.door || {};
     const receptionConfig = CONFIG.reception || {};
 
-    // Hydrate text & reception backdrop
+    // Hydrate text & door/reception images
     document.title = `${groom.firstName || ""} & ${bride.firstName || ""} — Wedding Invitation`;
     document.getElementById("doorShubhLeft").textContent = CONFIG.shubhVivah || "शुभ विवाह";
     document.getElementById("doorShubhRight").textContent = CONFIG.shubhVivah || "शुभ विवाह";
@@ -807,7 +751,16 @@
     document.getElementById("venueLabel").textContent = CONFIG.venueDisplay || "";
 
     const stage = document.getElementById("intro-stage");
+    const doorLeft = document.getElementById("doorLeft");
+    const doorRight = document.getElementById("doorRight");
     const receptionBackdrop = document.getElementById("receptionBackdrop");
+
+    const doorImageUrl = doorConfig.imageUrl || "";
+    if (doorImageUrl) {
+      doorLeft.style.backgroundImage = `url("${doorImageUrl}")`;
+      doorRight.style.backgroundImage = `url("${doorImageUrl}")`;
+    }
+
     if (receptionConfig.baseImageUrl) {
       receptionBackdrop.style.backgroundImage = `url("${receptionConfig.baseImageUrl}")`;
       receptionBackdrop.classList.add("has-image");
@@ -885,8 +838,13 @@
 
     musicBtn.addEventListener("click", () => (isPlaying ? stopMusic() : startMusic()));
 
-    // Opening sequence: Bow Unties -> Reception Zoom/Fade -> Doors -> Curtains -> Unlock Scroll
+    // Opening sequence: Bow Unties -> Doors Swing Open -> Unlock Scroll
     let opened = false;
+
+    function finishIntro() {
+      stage.classList.add("done");
+      document.body.classList.remove("locked");
+    }
 
     function openInvitation() {
       if (opened) return;
@@ -894,20 +852,15 @@
       startMusic();
 
       stage.classList.add("bow-untied");
-      setTimeout(() => stage.classList.add("doors-open"), 1150);
-      setTimeout(() => stage.classList.add("curtains-open"), 2400);
-      setTimeout(() => {
-        stage.classList.add("done");
-        document.body.classList.remove("locked");
-      }, 6800);
+      setTimeout(() => stage.classList.add("doors-open"), 900);
+      setTimeout(finishIntro, 3250);
     }
 
     document.getElementById("bowTrigger").addEventListener("click", openInvitation);
     document.getElementById("skipBtn").addEventListener("click", (e) => {
       e.stopPropagation();
       startMusic();
-      stage.classList.add("done");
-      document.body.classList.remove("locked");
+      finishIntro();
     });
 
     // Countdown to 16 Feb 2027
