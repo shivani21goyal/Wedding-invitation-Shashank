@@ -574,7 +574,7 @@
     <div class="door-panel door-left">
       <div class="door-frame"></div>
       <div class="door-text">
-        <div class="door-shubh">शुभ विवाह</div>
+        <div class="door-shubh" id="doorShubhLeft">शुभ विवाह</div>
         <div class="door-couple-name" id="doorGroomName">Shashank</div>
         <div class="door-date" id="doorDateLeft">16 Feb</div>
       </div>
@@ -617,7 +617,7 @@
     <div class="door-panel door-right">
       <div class="door-frame"></div>
       <div class="door-text">
-        <div class="door-shubh">शुभ विवाह</div>
+        <div class="door-shubh" id="doorShubhRight">शुभ विवाह</div>
         <div class="door-couple-name" id="doorBrideName">Shivani</div>
         <div class="door-date" id="doorDateRight">2027</div>
       </div>
@@ -714,7 +714,7 @@
   <main>
     <section class="page-section" id="hero">
       <div class="ganesha" id="invocationText"></div>
-      <div class="shubh-vivah">शुभ विवाह</div>
+      <div class="shubh-vivah" id="shubhVivahText">शुभ विवाह</div>
       <h1 class="couple-names">
         <span id="groomFirst"></span><span class="amp">&amp;</span><span id="brideFirst"></span>
       </h1>
@@ -769,82 +769,47 @@
   <button class="music-btn" id="musicBtn" type="button" aria-label="Toggle music">♪</button>
   <audio id="bgMusic" loop preload="auto"></audio>
 
+  <script src="config.js"></script>
   <script>
-    // =========================================================================
-    // CUSTOMIZE EVERYTHING HERE (Text, Parents, Date, Photo & Music)
-    // =========================================================================
-    const CONFIG = {
-      invocation: "॥ श्री गणेशाय नमः ॥",
-      tapPrompt: "Touch to Open",
-
-      groom: {
-        firstName: "Shashank",
-        surname: "Gupta",
-        parents: "Smt. Vimla Gupta & Shri Rakesh Gupta"
-      },
-      bride: {
-        firstName: "Shivani",
-        surname: "Goyal",
-        parents: "Smt. Lalita Goyal & Shri Rajendra Kumar Goyal"
-      },
-
-      weddingDateISO: "2027-02-16T18:00:00+05:30",
-      weddingDateDisplay: "16 February 2027",
-      cityDisplay: "India",
-      venueDisplay: "Venue details coming soon",
-
-      inviteMessage:
-        "Dear family and friends, we would love your blessings and presence as we take our seven steps together.",
-      heroCaption: "Two hearts, one journey — under the lilac sky.",
-      familySignoff: "Both our families",
-
-      reception: {
-        baseImageUrl: "images/reception-invitation-video.jpg",
-        bowImageUrl: "",
-        ribbonLeftUrl: "",
-        ribbonRightUrl: "",
-        doorLeftUrl: "",
-        doorRightUrl: ""
-      },
-
-      // Optional: upload a photo to your GitHub repo (e.g. "images/couple.jpg")
-      heroImageUrl: "",
-
-      // Optional: upload an MP3 to your GitHub repo (e.g. "audio/wedding-song.mp3")
-      musicUrl: "audio/wedding-song.mp3"
-    };
-    // =========================================================================
+    const CONFIG = window.WEDDING_CONFIG || {};
+    const groom = CONFIG.groom || {};
+    const bride = CONFIG.bride || {};
+    const doorConfig = CONFIG.door || {};
+    const receptionConfig = CONFIG.reception || {};
 
     // Hydrate text & reception backdrop
-    document.title = `${CONFIG.groom.firstName} & ${CONFIG.bride.firstName} — Wedding Invitation`;
-    document.getElementById("doorGroomName").textContent = CONFIG.groom.firstName;
-    document.getElementById("doorBrideName").textContent = CONFIG.bride.firstName;
-    document.getElementById("doorDateLeft").textContent = "16 Feb";
-    document.getElementById("doorDateRight").textContent = "2027";
-    document.getElementById("tapText").textContent = CONFIG.tapPrompt;
-    document.getElementById("invocationText").textContent = CONFIG.invocation;
-    document.getElementById("groomFirst").textContent = CONFIG.groom.firstName;
-    document.getElementById("brideFirst").textContent = CONFIG.bride.firstName;
-    document.getElementById("heroMeta").textContent = `${CONFIG.weddingDateDisplay} • ${CONFIG.cityDisplay}`;
-    document.getElementById("heroCaption").textContent = CONFIG.heroCaption;
+    document.title = `${groom.firstName || ""} & ${bride.firstName || ""} — Wedding Invitation`;
+    document.getElementById("doorShubhLeft").textContent = CONFIG.shubhVivah || "शुभ विवाह";
+    document.getElementById("doorShubhRight").textContent = CONFIG.shubhVivah || "शुभ विवाह";
+    document.getElementById("doorGroomName").textContent = groom.firstName || "";
+    document.getElementById("doorBrideName").textContent = bride.firstName || "";
+    document.getElementById("doorDateLeft").textContent = doorConfig.leftDate || "";
+    document.getElementById("doorDateRight").textContent = doorConfig.rightDate || "";
+    document.getElementById("tapText").textContent = CONFIG.tapPrompt || "Touch to Open";
+    document.getElementById("invocationText").textContent = CONFIG.invocation || "";
+    document.getElementById("shubhVivahText").textContent = CONFIG.shubhVivah || "शुभ विवाह";
+    document.getElementById("groomFirst").textContent = groom.firstName || "";
+    document.getElementById("brideFirst").textContent = bride.firstName || "";
+    document.getElementById("heroMeta").textContent = `${CONFIG.weddingDateDisplay || ""} • ${CONFIG.cityDisplay || ""}`;
+    document.getElementById("heroCaption").textContent = CONFIG.heroCaption || "";
 
-    document.getElementById("inviteMessage").textContent = CONFIG.inviteMessage;
-    document.getElementById("groomCardName").textContent = CONFIG.groom.firstName;
-    document.getElementById("groomSurname").textContent = CONFIG.groom.surname;
-    document.getElementById("groomParents").textContent = CONFIG.groom.parents;
+    document.getElementById("inviteMessage").textContent = CONFIG.inviteMessage || "";
+    document.getElementById("groomCardName").textContent = groom.firstName || "";
+    document.getElementById("groomSurname").textContent = groom.surname || "";
+    document.getElementById("groomParents").textContent = groom.parents || "";
 
-    document.getElementById("brideCardName").textContent = CONFIG.bride.firstName;
-    document.getElementById("brideSurname").textContent = CONFIG.bride.surname;
-    document.getElementById("brideParents").textContent = CONFIG.bride.parents;
-    document.getElementById("familySignoff").textContent = CONFIG.familySignoff;
+    document.getElementById("brideCardName").textContent = bride.firstName || "";
+    document.getElementById("brideSurname").textContent = bride.surname || "";
+    document.getElementById("brideParents").textContent = bride.parents || "";
+    document.getElementById("familySignoff").textContent = CONFIG.familySignoff || "";
 
-    document.getElementById("weddingDateLabel").textContent = CONFIG.weddingDateDisplay;
-    document.getElementById("venueLabel").textContent = CONFIG.venueDisplay;
+    document.getElementById("weddingDateLabel").textContent = CONFIG.weddingDateDisplay || "";
+    document.getElementById("venueLabel").textContent = CONFIG.venueDisplay || "";
 
     const stage = document.getElementById("intro-stage");
     const receptionBackdrop = document.getElementById("receptionBackdrop");
-    if (CONFIG.reception && CONFIG.reception.baseImageUrl) {
-      receptionBackdrop.style.backgroundImage = `url("${CONFIG.reception.baseImageUrl}")`;
+    if (receptionConfig.baseImageUrl) {
+      receptionBackdrop.style.backgroundImage = `url("${receptionConfig.baseImageUrl}")`;
       receptionBackdrop.classList.add("has-image");
       stage.classList.add("has-reception-image");
     }
@@ -946,7 +911,7 @@
     });
 
     // Countdown to 16 Feb 2027
-    const targetTime = new Date(CONFIG.weddingDateISO).getTime();
+    const targetTime = new Date(CONFIG.weddingDateISO || "2027-02-16T18:00:00+05:30").getTime();
     function updateCountdown() {
       const diff = Math.max(0, targetTime - Date.now());
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
