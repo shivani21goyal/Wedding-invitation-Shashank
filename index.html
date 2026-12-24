@@ -76,6 +76,7 @@
       align-items: center;
       justify-content: center;
       perspective: 1600px;
+      background: #08152b;
       transition: opacity 1.4s ease, visibility 1.4s ease;
     }
 
@@ -85,7 +86,38 @@
       pointer-events: none;
     }
 
-    /* Stone Arch Surround (stays static while double doors swing open) */
+    /* Single-image reception backdrop */
+    .reception-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transform: scale(1);
+      transition: opacity 0.9s ease, transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .reception-backdrop.has-image {
+      opacity: 1;
+    }
+
+    .reception-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(8, 21, 43, 0.12) 0%, rgba(8, 21, 43, 0.52) 100%);
+    }
+
+    #intro-stage.bow-untied .reception-backdrop.has-image {
+      transform: scale(1.14);
+      opacity: 0;
+      transition: opacity 1.6s ease 0.45s, transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Carved Stone Arch & Hanging Lantern Surround */
     .door-arch-surround {
       position: fixed;
       inset: 0;
@@ -114,6 +146,11 @@
       overflow: hidden;
     }
 
+    #intro-stage.has-reception-image .door-panel {
+      background: rgba(17, 37, 64, 0.22);
+      box-shadow: inset 0 0 60px rgba(7, 18, 46, 0.35);
+    }
+
     .door-left { left: 0; transform-origin: left center; }
     .door-right { right: 0; transform-origin: right center; }
 
@@ -126,7 +163,6 @@
       pointer-events: none;
     }
 
-    /* Ornate Door SVG Decorations */
     .door-decor-svg {
       position: absolute;
       inset: 0;
@@ -146,15 +182,8 @@
       text-shadow: 0 4px 16px rgba(4, 15, 38, 0.85);
     }
 
-    .door-left .door-text {
-      text-align: right;
-      padding-right: 22px;
-    }
-
-    .door-right .door-text {
-      text-align: left;
-      padding-left: 22px;
-    }
+    .door-left .door-text { text-align: right; padding-right: 22px; }
+    .door-right .door-text { text-align: left; padding-left: 22px; }
 
     .door-shubh {
       font-family: 'Noto Sans Devanagari', sans-serif;
@@ -260,11 +289,8 @@
       animation: pulseBow 2.4s ease-in-out infinite;
     }
 
-    #intro-stage.bow-untied .bow-img {
-      animation: none;
-    }
+    #intro-stage.bow-untied .bow-img { animation: none; }
 
-    /* Reverted Bow Untying Parts */
     .bow-left-half,
     .bow-right-half,
     .bow-left-tail,
@@ -275,30 +301,11 @@
       transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease 0.25s;
     }
 
-    #intro-stage.bow-untied .bow-center-knot {
-      transform: scale(0.72) rotate(-10deg);
-      opacity: 0;
-    }
-
-    #intro-stage.bow-untied .bow-left-half {
-      transform: translate(-95px, -24px) rotate(-26deg) scaleX(1.12);
-      opacity: 0;
-    }
-
-    #intro-stage.bow-untied .bow-right-half {
-      transform: translate(95px, -24px) rotate(26deg) scaleX(1.12);
-      opacity: 0;
-    }
-
-    #intro-stage.bow-untied .bow-left-tail {
-      transform: translate(-70px, 78px) rotate(22deg);
-      opacity: 0;
-    }
-
-    #intro-stage.bow-untied .bow-right-tail {
-      transform: translate(70px, 78px) rotate(-22deg);
-      opacity: 0;
-    }
+    #intro-stage.bow-untied .bow-center-knot { transform: scale(0.72) rotate(-10deg); opacity: 0; }
+    #intro-stage.bow-untied .bow-left-half { transform: translate(-95px, -24px) rotate(-26deg) scaleX(1.12); opacity: 0; }
+    #intro-stage.bow-untied .bow-right-half { transform: translate(95px, -24px) rotate(26deg) scaleX(1.12); opacity: 0; }
+    #intro-stage.bow-untied .bow-left-tail { transform: translate(-70px, 78px) rotate(22deg); opacity: 0; }
+    #intro-stage.bow-untied .bow-right-tail { transform: translate(70px, 78px) rotate(-22deg); opacity: 0; }
 
     @keyframes pulseBow {
       0%, 100% { transform: scale(1); }
@@ -318,9 +325,7 @@
       transition: opacity 0.4s ease;
     }
 
-    #intro-stage.bow-untied .tap-pill {
-      opacity: 0;
-    }
+    #intro-stage.bow-untied .tap-pill { opacity: 0; }
 
     .skip-btn {
       position: fixed;
@@ -539,6 +544,7 @@
 
   <!-- Opening Sequence -->
   <div id="intro-stage">
+    <div class="reception-backdrop" id="receptionBackdrop"></div>
     <div class="curtain curtain-left"></div>
     <div class="curtain curtain-right"></div>
 
@@ -556,18 +562,15 @@
           <stop offset="100%" stop-color="#f5b83d" stop-opacity="0"/>
         </radialGradient>
       </defs>
-      <!-- Left & Right Stone Columns -->
       <rect x="0" y="0" width="92" height="1000" fill="url(#stoneGrad)" opacity="0.92"/>
       <rect x="908" y="0" width="92" height="1000" fill="url(#stoneGrad)" opacity="0.92"/>
-      <!-- Top Arch Header -->
       <path d="M0 0 H1000 V155 Q500 50 0 155 Z" fill="url(#stoneGrad)" opacity="0.94"/>
-      <!-- Hanging Lantern & Warm Glow -->
       <circle cx="500" cy="72" r="95" fill="url(#lanternGlow)"/>
       <path d="M472 34 Q500 10 528 34 L518 86 L482 86 Z" fill="#5e431c" stroke="#ebd8b2" stroke-width="2"/>
       <rect x="486" y="42" width="28" height="36" rx="6" fill="#ffe484"/>
     </svg>
 
-    <!-- Left Door (Arched French Royal Blue Door with Gold Filigree & Sapphire Medallions) -->
+    <!-- Left Door -->
     <div class="door-panel door-left">
       <div class="door-frame"></div>
       <div class="door-text">
@@ -593,29 +596,24 @@
             <stop offset="100%" stop-color="#041959"/>
           </radialGradient>
         </defs>
-        <!-- Arched Glass Window Frame -->
         <path d="M44 415 L44 195 Q44 112 135 102 Q208 96 254 112 L254 415 Z" fill="url(#glassPane)" stroke="url(#archGold)" stroke-width="6"/>
         <path d="M56 406 L56 202 Q56 126 138 117 L246 124 L246 406 Z" fill="none" stroke="#ebd8b2" stroke-width="1.6" opacity="0.8"/>
-        <!-- Top Baroque Gold Scrollwork -->
         <path d="M36 118 Q98 42 256 58" stroke="url(#archGold)" stroke-width="6" fill="none"/>
         <path d="M62 104 C104 68, 168 68, 232 92" stroke="url(#archGold)" stroke-width="3" fill="none"/>
-        <!-- Lower Sapphire & Gold Medallion -->
         <g transform="translate(154 345)">
           <path d="M-42 26 C-56 -12, -26 -46, 0 -32 C26 -46, 56 -12, 42 26 C26 52, -26 52, -42 26 Z" fill="none" stroke="url(#archGold)" stroke-width="5"/>
           <ellipse cx="0" cy="-6" rx="18" ry="22" fill="url(#sapphireGem)" stroke="#ebd8b2" stroke-width="2.5"/>
           <ellipse cx="0" cy="30" rx="14" ry="16" fill="url(#sapphireGem)" stroke="#ebd8b2" stroke-width="2.2"/>
         </g>
-        <!-- Bottom Recessed Wood Panel with Gold Molding -->
         <rect x="42" y="446" width="198" height="114" rx="4" fill="#173254" stroke="url(#archGold)" stroke-width="5"/>
         <rect x="56" y="460" width="170" height="86" rx="2" fill="none" stroke="#ebd8b2" stroke-width="1.5" opacity="0.75"/>
-        <!-- Center Ornate Brass Crest & Hinges -->
         <ellipse cx="252" cy="428" rx="11" ry="22" fill="url(#archGold)" stroke="#4d350d" stroke-width="1.5"/>
         <rect x="247" y="165" width="10" height="24" rx="2" fill="url(#archGold)"/>
         <rect x="247" y="510" width="10" height="24" rx="2" fill="url(#archGold)"/>
       </svg>
     </div>
 
-    <!-- Right Door (Mirrored Arched French Royal Blue Door) -->
+    <!-- Right Door -->
     <div class="door-panel door-right">
       <div class="door-frame"></div>
       <div class="door-text">
@@ -647,7 +645,6 @@
       <div class="ribbon-band left-band"></div>
       <div class="ribbon-band right-band"></div>
       <div class="bow-knot">
-        <!-- Inline Royal Blue Double-Loop Satin Bow (matches reference image) -->
         <svg class="bow-img" viewBox="0 0 360 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Royal Blue Wedding Bow">
           <defs>
             <linearGradient id="rbDark" x1="0" y1="0" x2="1" y2="1">
@@ -680,38 +677,26 @@
             </linearGradient>
           </defs>
 
-          <!-- Left Tail -->
           <g class="bow-left-tail">
             <path d="M168 128 C134 150, 92 178, 42 198 L94 198 L108 248 C138 206, 160 172, 174 134 Z" fill="url(#rbTail)"/>
           </g>
-          <!-- Right Tail -->
           <g class="bow-right-tail">
             <path d="M192 128 C226 150, 268 178, 318 198 L266 198 L252 248 C222 206, 200 172, 186 134 Z" fill="url(#rbTail)"/>
           </g>
-
-          <!-- Left Double Loop -->
           <g class="bow-left-half">
-            <!-- Back Upper Loop -->
             <path d="M168 112 C136 52, 86 24, 62 32 C46 58, 34 94, 42 114 C64 128, 128 126, 168 118 Z" fill="url(#rbDark)"/>
             <path d="M168 112 C134 62, 88 38, 62 32 C50 64, 46 94, 54 110 C82 120, 134 120, 168 116 Z" fill="url(#rbSatinL)" opacity="0.9"/>
-            <!-- Front Lower Loop -->
             <path d="M168 114 C124 94, 54 88, 22 108 C18 134, 24 166, 36 178 C78 188, 132 162, 170 128 Z" fill="url(#rbSatinL)"/>
             <path d="M166 119 C118 116, 68 122, 30 144" stroke="#5eb0ff" stroke-width="2.5" opacity="0.45" fill="none" stroke-linecap="round"/>
             <path d="M166 124 C124 142, 76 164, 34 176" stroke="#041838" stroke-width="4" opacity="0.5" fill="none"/>
           </g>
-
-          <!-- Right Double Loop -->
           <g class="bow-right-half">
-            <!-- Back Upper Loop -->
             <path d="M192 112 C224 52, 274 24, 298 32 C314 58, 326 94, 318 114 C296 128, 232 126, 192 118 Z" fill="url(#rbDark)"/>
             <path d="M192 112 C226 62, 272 38, 298 32 C310 64, 314 94, 306 110 C278 120, 226 120, 192 116 Z" fill="url(#rbSatinR)" opacity="0.9"/>
-            <!-- Front Lower Loop -->
             <path d="M192 114 C236 94, 306 88, 338 108 C342 134, 336 166, 324 178 C282 188, 228 162, 190 128 Z" fill="url(#rbSatinR)"/>
             <path d="M194 119 C242 116, 292 122, 330 144" stroke="#5eb0ff" stroke-width="2.5" opacity="0.45" fill="none" stroke-linecap="round"/>
             <path d="M194 124 C236 142, 284 164, 326 176" stroke="#041838" stroke-width="4" opacity="0.5" fill="none"/>
           </g>
-
-          <!-- Center Knot -->
           <g class="bow-center-knot">
             <rect x="156" y="102" width="48" height="36" rx="11" fill="url(#rbKnot)" stroke="#05214d" stroke-width="1.2"/>
             <path d="M160 112 Q180 107 200 112" stroke="#6bb8ff" stroke-width="2" opacity="0.5" fill="none"/>
@@ -794,12 +779,12 @@
 
       groom: {
         firstName: "Shashank",
-        surname: "Gupta", // Edit as needed
+        surname: "Gupta",
         parents: "Smt. Vimla Gupta & Shri Rakesh Gupta"
       },
       bride: {
         firstName: "Shivani",
-        surname: "Goyal", // Edit as needed
+        surname: "Goyal",
         parents: "Smt. Lalita Goyal & Shri Rajendra Kumar Goyal"
       },
 
@@ -813,16 +798,24 @@
       heroCaption: "Two hearts, one journey — under the lilac sky.",
       familySignoff: "Both our families",
 
+      reception: {
+        baseImageUrl: "images/reception-invitation-video.jpg",
+        bowImageUrl: "",
+        ribbonLeftUrl: "",
+        ribbonRightUrl: "",
+        doorLeftUrl: "",
+        doorRightUrl: ""
+      },
+
       // Optional: upload a photo to your GitHub repo (e.g. "images/couple.jpg")
       heroImageUrl: "",
 
       // Optional: upload an MP3 to your GitHub repo (e.g. "audio/wedding-song.mp3")
-      // Leave empty to use a gentle built-in chime fallback until you add your MP3.
       musicUrl: "audio/wedding-song.mp3"
     };
     // =========================================================================
 
-    // Hydrate text
+    // Hydrate text & reception backdrop
     document.title = `${CONFIG.groom.firstName} & ${CONFIG.bride.firstName} — Wedding Invitation`;
     document.getElementById("doorGroomName").textContent = CONFIG.groom.firstName;
     document.getElementById("doorBrideName").textContent = CONFIG.bride.firstName;
@@ -848,6 +841,14 @@
     document.getElementById("weddingDateLabel").textContent = CONFIG.weddingDateDisplay;
     document.getElementById("venueLabel").textContent = CONFIG.venueDisplay;
 
+    const stage = document.getElementById("intro-stage");
+    const receptionBackdrop = document.getElementById("receptionBackdrop");
+    if (CONFIG.reception && CONFIG.reception.baseImageUrl) {
+      receptionBackdrop.style.backgroundImage = `url("${CONFIG.reception.baseImageUrl}")`;
+      receptionBackdrop.classList.add("has-image");
+      stage.classList.add("has-reception-image");
+    }
+
     if (CONFIG.heroImageUrl) {
       const arch = document.getElementById("heroArch");
       arch.style.backgroundImage = `linear-gradient(180deg, rgba(18,50,107,0.15) 0%, rgba(15,36,71,0.62) 100%), url("${CONFIG.heroImageUrl}")`;
@@ -864,7 +865,7 @@
       petalsLayer.appendChild(petal);
     }
 
-    // Audio controller (MP3 first, soft WebAudio fallback if missing)
+    // Audio controller
     const audioEl = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicBtn");
     let isPlaying = false;
@@ -901,9 +902,7 @@
           isPlaying = true;
           musicBtn.textContent = "❚❚";
           return;
-        } catch (_) {
-          // Fall back if MP3 isn't uploaded yet
-        }
+        } catch (_) {}
       }
       playFallbackChime();
       clearInterval(fallbackTimer);
@@ -921,8 +920,7 @@
 
     musicBtn.addEventListener("click", () => (isPlaying ? stopMusic() : startMusic()));
 
-    // Opening sequence: Bow Unties -> Doors -> Curtains -> Unlock Scroll
-    const stage = document.getElementById("intro-stage");
+    // Opening sequence: Bow Unties -> Reception Zoom/Fade -> Doors -> Curtains -> Unlock Scroll
     let opened = false;
 
     function openInvitation() {
